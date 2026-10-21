@@ -1,12 +1,10 @@
 ---
 import Layout from '~/layouts/Layout.astro'
-import { SOCIAL_LINKS } from '~/config'
 
 interface Props { lang: 'en' | 'zh-cn' }
 const { lang } = Astro.props
 const english = lang === 'en'
-const contact = SOCIAL_LINKS.find((link) => link.url.startsWith('mailto:'))?.url
-if (!contact) throw new Error('Privacy page requires the existing public email contact')
+const contact = 'mailto:freddiefu@agent.qq.com'
 const title = english ? 'Privacy' : '隐私说明'
 const description = english
   ? 'How LOG & THINK uses hosting, comments, visit counters, browser preferences, and external resources, and how to contact the site owner.'
