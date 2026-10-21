@@ -18,7 +18,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 const ogImage = new URL(image || SITE.ogImage, Astro.url)
 const lang = getLangFromUrl(Astro.url)
 const basePath = Astro.url.pathname.replace(/^\/en(?=\/)/, '')
-const pairedPage = ['/', '/about/', '/posts/', '/projects/', '/photos/', '/tags/'].includes(basePath)
+const pairedPage = ['/', '/about/', '/posts/', '/projects/', '/photos/', '/tags/', '/privacy/'].includes(basePath)
 const schema = article ? {
   '@context': 'https://schema.org', '@type': 'BlogPosting',
   headline: article.headline, description, url: canonicalURL.href,
@@ -46,6 +46,7 @@ const schema = article ? {
 <meta name="title" content={title} />
 <meta name="description" content={description} />
 <meta name="author" content={author} />
+<meta name="fediverse:creator" content="@fu_freddie@mastodon.social" />
 <meta name="robots" content={noindex ? 'noindex, follow' : 'max-image-preview:large'} />
 {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
 

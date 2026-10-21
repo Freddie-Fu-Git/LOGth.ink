@@ -1,0 +1,66 @@
+---
+import Layout from '~/layouts/Layout.astro'
+import { SOCIAL_LINKS } from '~/config'
+
+interface Props { lang: 'en' | 'zh-cn' }
+const { lang } = Astro.props
+const english = lang === 'en'
+const contact = SOCIAL_LINKS.find((link) => link.url.startsWith('mailto:'))?.url
+if (!contact) throw new Error('Privacy page requires the existing public email contact')
+const title = english ? 'Privacy' : '隐私说明'
+const description = english
+  ? 'How LOG & THINK uses hosting, comments, visit counters, browser preferences, and external resources, and how to contact the site owner.'
+  : '了解 LOG & THINK 的托管、评论、访问统计、本地偏好设置和外部资源，以及隐私请求的联系方法。'
+---
+
+<Layout {title} {description}>
+  <article class="relative z-[1] px-6 py-10 sm:px-8 space-y-8 text-sm leading-7">
+    <header>
+      <h1 class="text-3xl font-semibold">{title}</h1>
+      <p class="mt-3 text-muted-foreground">{english ? 'Updated: October 12, 2026' : '更新日期：2026 年 10 月 12 日'}</p>
+    </header>
+    {english ? <>
+      <section><h2 class="text-xl font-semibold mb-3">Visiting this site</h2>
+        <p>LOG & THINK uses Vercel to serve its pages. Requests to the hosting service can include your IP address, browser information, and the resource requested. See <a class="underline" href="https://vercel.com/legal/privacy-notice">Vercel’s privacy notice</a> for its practices.</p>
+        <p>The site loads fonts from Cloudflare cdnjs and ZeoSeven FontsAPI, and some images from external servers. Loading those resources sends requests to their providers.</p>
+      </section>
+      <section><h2 class="text-xl font-semibold mb-3">Browser preferences</h2>
+        <p>The site stores your theme and language choices in your browser’s local storage. You can remove them by clearing this site’s data in your browser. Clearing them may restore the defaults.</p>
+      </section>
+      <section><h2 class="text-xl font-semibold mb-3">Comments</h2>
+        <p>Comments use Artalk at artalk.logth.ink. Information you enter is sent to that service. Your comment text and display name may be visible to other readers. Do not include your home address, identity documents, payment details, or other sensitive information in a comment.</p>
+        <p>If you want to ask about or remove information you submitted, contact the site owner below. The request may require confirmation that the information belongs to you.</p>
+      </section>
+      <section><h2 class="text-xl font-semibold mb-3">Visit counters</h2>
+        <p>The site loads Vercount to count visits. Its public documentation describes POST-based counting and security measures involving user agents, IP addresses, and browser fingerprints. See <a class="underline" href="https://www.vercount.one/">Vercount’s website</a>. This service is not represented here as fully anonymous.</p>
+      </section>
+      <section><h2 class="text-xl font-semibold mb-3">Advertising</h2>
+        <p>This site has added an AdSense ownership verification tag. That tag does not load advertising code. Google ads are not currently enabled. This notice will be updated before advertising is enabled to describe the actual providers, cookies, and available choices.</p>
+      </section>
+      <section><h2 class="text-xl font-semibold mb-3">Contact</h2>
+        <p>For privacy questions or comment removal requests, use the site’s existing public email: <a class="underline" href={contact}>{contact.replace('mailto:', '')}</a>. Do not email identity documents unless a necessary verification method has been agreed.</p>
+      </section>
+    </> : <>
+      <section><h2 class="text-xl font-semibold mb-3">访问网站</h2>
+        <p>LOG & THINK 使用 Vercel 提供网页。访问请求可能包含 IP 地址、浏览器信息和请求的资源。服务商的数据处理方式见 <a class="underline" href="https://vercel.com/legal/privacy-notice">Vercel 隐私说明</a>。</p>
+        <p>网站从 Cloudflare cdnjs 和 ZeoSeven FontsAPI 加载字体，部分图片来自外部服务器。浏览器加载这些资源时，会向对应服务发送请求。</p>
+      </section>
+      <section><h2 class="text-xl font-semibold mb-3">浏览器偏好</h2>
+        <p>网站在浏览器本地存储主题和语言选择。你可以在浏览器中清除本网站的数据。清除后，网站可能恢复默认设置。</p>
+      </section>
+      <section><h2 class="text-xl font-semibold mb-3">评论</h2>
+        <p>网站使用部署于 artalk.logth.ink 的 Artalk 评论服务。你填写的信息会发送到该服务。评论正文和显示名称可能对其他读者公开。请勿在评论中提交家庭住址、身份证件、收款资料或其他敏感信息。</p>
+        <p>如需查询或删除你提交的信息，请通过下方联系方式联系站点维护者。处理请求时，可能需要确认该信息属于你。</p>
+      </section>
+      <section><h2 class="text-xl font-semibold mb-3">访问统计</h2>
+        <p>网站加载 Vercount 统计访问次数。其公开说明提及 POST 计数请求，以及涉及用户代理、IP 地址和浏览器指纹的安全措施。具体说明见 <a class="underline" href="https://www.vercount.one/">Vercount 网站</a>。本说明不将该服务描述为完全匿名。</p>
+      </section>
+      <section><h2 class="text-xl font-semibold mb-3">广告</h2>
+        <p>网站已添加 AdSense 所有权验证标记。该标记不加载广告代码。网站目前尚未启用 Google 广告。启用广告前，本说明将按实际配置补充广告提供商、Cookie 和用户选择方式。</p>
+      </section>
+      <section><h2 class="text-xl font-semibold mb-3">联系</h2>
+        <p>如有隐私问题或评论删除请求，请使用首页已公开的邮箱：<a class="underline" href={contact}>{contact.replace('mailto:', '')}</a>。请勿在未约定必要验证方式前发送身份证件。</p>
+      </section>
+    </>}
+  </article>
+</Layout>

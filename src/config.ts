@@ -53,12 +53,12 @@ export const FOOTER_LINKS: Link[] = [
     url: '/projects',
   },
   {
-    name: 'Tags',
-    url: '/tags',
-  },
-  {
     name: 'Photos',
     url: '/photos',
+  },
+  {
+    name: 'Tags',
+    url: '/tags',
   },
 ]
 
@@ -73,6 +73,11 @@ export const SOCIAL_LINKS: SocialLink[] = [
     name: 'Bonjour!',
     url: 'https://bonjour.bio/freddiefu',
     icon: '/icons/bonjour.svg',
+  },
+  {
+    name: 'Mastodon',
+    url: 'https://mastodon.social/@fu_freddie',
+    icon: 'icon-[ri--mastodon-fill]',
   },
   {
     name: 'Steam',
