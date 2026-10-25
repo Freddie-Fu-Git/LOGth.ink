@@ -161,9 +161,7 @@ const translations = {
     const pagefind = window.pagefind
     if (pagefind?.debouncedSearch) {
       const pagefindQuery = exactMode ? `"${q}"` : q
-      const search = await pagefind.debouncedSearch(pagefindQuery, {
-        filters: { lang: translations.lang }
-      })
+      const search = await pagefind.debouncedSearch(pagefindQuery)
 
       // 如果期间产生了新的请求，丢弃本次结果，避免重复提示或错位渲染
       const currentValue = searchInput instanceof HTMLInputElement ? searchInput.value.trim() : ''

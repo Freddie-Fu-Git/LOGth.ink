@@ -266,19 +266,6 @@ export const COMMENT_CONFIG: CommentConfig = {
     server: 'https://artalk.logth.ink',
     site: 'LOG&THINK',
   },
-  gitalk: {
-    clientID: import.meta.env.PUBLIC_GITHUB_CLIENT_ID,
-    clientSecret: import.meta.env.PUBLIC_GITHUB_CLIENT_SECRET,
-    repo: 'gitalk-comment',
-    owner: 'Dnzzk2',
-    admin: ['Dnzzk2'],
-    language: 'en-US',
-    perPage: 5,
-    pagerDirection: 'last',
-    createIssueManually: false,
-    distractionFreeMode: false,
-    enableHotKey: true,
-  },
 }
 
 export const TAGS_CONFIG: TagsConfig = {
