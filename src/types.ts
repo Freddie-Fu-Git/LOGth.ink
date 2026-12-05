@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro'
+import type { CollectionEntry } from 'astro:content'
 
 /**
  * 站点基础信息类型 / Site basic information type
@@ -169,15 +170,25 @@ export type SocialLink = {
  * @property {string} title - 项目标题 / Project title
  * @property {string} description - 项目描述 / Project description
  * @property {string} introduce - 项目介绍 / Project introduce
+ * @property {number} size - 每页显示数量 / Number of items per page
  */
 export interface ProjectConfig {
   title: string
   description: string
   introduce: string
+  size: number
 }
 
 // 项目图标类型 / Project icon type
 export type IconType = 'icon' | 'image'
+
+/**
+ * 项目页列表项 / Project page list item
+ * @description 将普通项目与 Steam 项目合并分页 / Merges regular and Steam projects for pagination
+ */
+export type ProjectItem =
+  | { kind: 'project'; entry: CollectionEntry<'projects'> }
+  | { kind: 'steam'; entry: CollectionEntry<'steamProjects'> }
 
 /**
  * 拍立得照片变体类型 / Polaroid photo variant types
@@ -219,11 +230,13 @@ export interface Photo {
  * @property {string} title - 页面标题 / Page title
  * @property {string} description - 页面描述 / Page description
  * @property {string} introduce - 页面介绍 / Page introduction
+ * @property {number} size - 每页显示数量 / Number of items per page
  */
 export interface PhotosConfig {
   title: string
   description: string
   introduce: string
+  size: number
 }
 
 export type TimelineIconType = 'emoji' | 'icon' | 'color' | 'number' | 'image'

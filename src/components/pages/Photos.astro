@@ -1,39 +1,45 @@
 ---
+import type { Page } from 'astro'
 import Layout from '~/layouts/Layout.astro'
 import PhotoTimeline from '~/components/photos/PhotoTimeline.astro'
 import PageTitle from '~/components/base/PageTitle.astro'
-import { PhotosList } from '~/lib/photos'
-import { useTranslations } from '~/i18n/utils'
+import Pagination from '~/components/base/Pagination.astro'
+import { useTranslations, useTranslatedPath } from '~/i18n/utils'
+import type { PhotoData } from '~/types'
 
 interface Props {
+  page: Page<PhotoData>
   lang: 'en' | 'zh-cn'
 }
 
-const { lang } = Astro.props
+const { page, lang } = Astro.props
 const t = useTranslations(lang)
+const translatePath = useTranslatedPath(lang)
 
+const pageSuffix = page.currentPage > 1 ? (lang === 'en' ? ` — Page ${page.currentPage}` : ` — 第 ${page.currentPage} 页`) : ''
 const title = t('photos.title')
-const description = t('photos.description')
+const seoTitle = title + pageSuffix
+const description = t('photos.description') + pageSuffix
 const introduce = t('photos.introduce')
 
-const filteredPhotos = PhotosList.filter((photo) => !photo.lang || photo.lang === lang)
+const photoData = page.data
 ---
 
-<Layout {title} {description}>
+<Layout title={seoTitle} {description}>
   <div class="relative z-[1] py-8 pb-10 px-6 sm:px-8">
     <PageTitle {title} {introduce} />
     <div class="mt-12">
       {
-        filteredPhotos.length > 0 ? (
-          <PhotoTimeline photoData={filteredPhotos} />
+        photoData.length > 0 ? (
+          <PhotoTimeline photoData={photoData} />
         ) : (
           <div class="text-muted-foreground mb-4">
-            <p class="text-sm">
-              {t('photos.noPhotos')}
-            </p>
+            <p class="text-sm">{t('photos.noPhotos')}</p>
           </div>
         )
       }
     </div>
+
+    <Pagination {page} baseUrl={translatePath('/photos')} />
   </div>
 </Layout>

@@ -278,12 +278,14 @@ export const PROJECTS_CONFIG: ProjectConfig = {
   title: 'Projects',
   description: 'The examples of my projects.',
   introduce: 'The examples of my projects.',
+  size: 10,
 }
 
 export const PHOTOS_CONFIG: PhotosConfig = {
   title: 'Photos',
   description: 'Here I will record some photos taken in daily life.',
   introduce: 'Here I will record some photos taken in daily life.',
+  size: 10,
 }
 
 export const ANALYTICS_CONFIG: AnalyticsConfig = {

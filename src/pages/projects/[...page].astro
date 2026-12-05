@@ -1,0 +1,27 @@
+---
+import type { GetStaticPaths, Page } from 'astro'
+import { PROJECTS_CONFIG } from '~/config'
+import { getAllProjects, getAllSteamProjects } from '~/lib/data'
+import type { ProjectItem } from '~/types'
+import Projects from '~/components/pages/Projects.astro'
+
+export const getStaticPaths: GetStaticPaths = async ({ paginate }) => {
+  const projects = await getAllProjects('zh-cn')
+  const steamProjects = await getAllSteamProjects('zh-cn')
+
+  const items: ProjectItem[] = [
+    ...projects.map((entry) => ({ kind: 'project' as const, entry })),
+    ...steamProjects.map((entry) => ({ kind: 'steam' as const, entry })),
+  ]
+
+  return paginate(items, { pageSize: PROJECTS_CONFIG.size })
+}
+
+interface Props {
+  page: Page<ProjectItem>
+}
+
+const { page } = Astro.props
+---
+
+<Projects {page} lang="zh-cn" />
