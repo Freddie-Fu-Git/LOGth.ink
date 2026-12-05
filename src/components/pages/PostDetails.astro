@@ -21,7 +21,7 @@ interface Props {
   lang: 'en' | 'zh-cn'
 }
 
-const { post, posts, prev, next, lang } = Astro.props
+const { post, posts, prev, next } = Astro.props
 const { data: frontmatter } = post
 const { Content, headings, remarkPluginFrontmatter } = await render(post)
 

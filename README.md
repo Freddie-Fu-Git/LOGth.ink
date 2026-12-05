@@ -2,7 +2,7 @@
 <img src="./src/assets/readme/logo.png" width="400" alt="Litos Logo" />
 
 ![License](https://img.shields.io/github/license/Dnzzk2/Litos?color=blue&style=flat-square)
-![Astro](https://img.shields.io/badge/Astro-v5.0-orange?style=flat-square&logo=astro)
+![Astro](https://img.shields.io/badge/Astro-v7.4-orange?style=flat-square&logo=astro)
 ![React](https://img.shields.io/badge/React-v19.0-blue?style=flat-square&logo=react)
 ![Tailwind](https://img.shields.io/badge/TailwindCSS-v4.0-38b2ac?style=flat-square&logo=tailwindcss)
 ![TypeScript](https://img.shields.io/badge/TypeScript-v5.0-blue?style=flat-square&logo=typescript)
@@ -25,7 +25,7 @@ Unlike traditional themes, Litos emphasizes visual aesthetics without compromisi
 
 ## Key Features
 
-- **Modern Architecture** — Astro 5 + React 19 for blazing fast performance and dynamic interactivity.
+- **Modern Architecture** — Astro 7 + React 19 for blazing fast performance and dynamic interactivity.
 - **Elegant Design** — Fully responsive, meticulously crafted UI with TailwindCSS 4.
 - **Posts** — Multiple layout options (compact, cover image) with rich Markdown support.
 - **Projects** — Dedicated portfolio section with filterable tags.
@@ -33,7 +33,7 @@ Unlike traditional themes, Litos emphasizes visual aesthetics without compromisi
 - **Skills Showcase** — Visually represented technical stack configuration.
 - **Code Highlighting** — Integrated Expressive Code for beautiful syntax highlighting.
 - **Math Support** — KaTeX for rendering mathematical equations.
-- **Comments** — Gitalk integration for GitHub-based discussions.
+- **Comments** — Artalk integration for self-hosted comments.
 - **SEO** — Built-in sitemaps, robots.txt, and meta tags.
 - **Analytics** — Configurable Vercount and Umami analytics.
 - **Dark Mode** — Native light and dark theme support.
@@ -49,8 +49,8 @@ Deploy your own Litos blog with one click:
 
 ### Prerequisites
 
-- **Node.js** (v18 or higher)
-- **pnpm** (recommended)
+- **Node.js** (24.22.1; see `.node-version`)
+- **pnpm** (11.28.8, pinned in `packageManager`)
 
 ### Installation
 
@@ -113,7 +113,7 @@ Links for the Header and Footer can be managed via `HEADER_LINKS` and `FOOTER_LI
 | `pnpm dev` | Starts the local development server. |
 | `pnpm build` | Builds the site for production. |
 | `pnpm preview` | Previews the built production site locally. |
-| `pnpm format` | Formats code using Prettier. |
+| `pnpm format` | Checks code formatting using Prettier. |
 | `pnpm check` | Runs Astro check for diagnostics. |
 
 ## License

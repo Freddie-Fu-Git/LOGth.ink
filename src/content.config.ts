@@ -1,7 +1,8 @@
 import { glob } from 'astro/loaders'
-import { defineCollection, z } from 'astro:content'
+import { defineCollection } from 'astro:content'
+import { z } from 'astro/zod'
 import { POSTS_CONFIG } from '~/config'
-import { generateSlug } from '~/lib/utils'
+import { generateSlug } from '~/lib/slug'
 import type { CoverLayout, PostType } from '~/types'
 
 const posts = defineCollection({
@@ -73,7 +74,7 @@ const steamProjects = defineCollection({
       name: z.string(),
       description: z.string(),
       steamUrl: z.string(),
-      cover: z.union([image(), z.string().url()]),
+      cover: z.union([image(), z.url()]),
       updatedDate: z.coerce.date().optional(),
       draft: z.boolean().default(false),
       lang: z.enum(['en', 'zh-cn']).default('en'),

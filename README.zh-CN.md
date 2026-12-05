@@ -2,7 +2,7 @@
 <img src="./src/assets/readme/logo.png" width="400" alt="Litos Logo" />
 
 ![License](https://img.shields.io/github/license/Dnzzk2/Litos?color=blue&style=flat-square)
-![Astro](https://img.shields.io/badge/Astro-v5.0-orange?style=flat-square&logo=astro)
+![Astro](https://img.shields.io/badge/Astro-v7.4-orange?style=flat-square&logo=astro)
 ![React](https://img.shields.io/badge/React-v19.0-blue?style=flat-square&logo=react)
 ![Tailwind](https://img.shields.io/badge/TailwindCSS-v4.0-38b2ac?style=flat-square&logo=tailwindcss)
 ![TypeScript](https://img.shields.io/badge/TypeScript-v5.0-blue?style=flat-square&logo=typescript)
@@ -25,7 +25,7 @@ Litos 是一个使用 **Astro**、**React** 和 **TailwindCSS** 精心打造的�
 
 ## 主要特性
 
-- **现代架构** — 基于 Astro 5 实现极速性能，搭配 React 19 提供动态交互。
+- **现代架构** — 基于 Astro 7 实现极速性能，搭配 React 19 提供动态交互。
 - **优雅设计** — 使用 TailwindCSS 4 精心打造的全响应式 UI。
 - **文章** — 多种布局选项（紧凑式、封面图），支持丰富的 Markdown 语法。
 - **项目** — 专属项目展示区域，支持标签筛选。
@@ -33,7 +33,7 @@ Litos 是一个使用 **Astro**、**React** 和 **TailwindCSS** 精心打造的�
 - **技能展示** — 可视化配置的技术栈展示。
 - **代码高亮** — 集成 Expressive Code，提供精美的语法高亮。
 - **数学公式** — 支持 KaTeX 渲染数学公式。
-- **评论系统** — 集成 Gitalk，基于 GitHub 的评论功能。
+- **评论系统** — 集成 Artalk，提供自托管评论功能。
 - **SEO** — 内置站点地图、robots.txt 和 Meta 标签支持。
 - **数据分析** — 可配置 Vercount 和 Umami 分析服务。
 - **暗色模式** — 原生支持明暗主题切换。
@@ -49,8 +49,8 @@ Litos 是一个使用 **Astro**、**React** 和 **TailwindCSS** 精心打造的�
 
 ### 环境要求
 
-- **Node.js**（v18 或更高版本）
-- **pnpm**（推荐的包管理器）
+- **Node.js**（24.22.1，见 `.node-version`）
+- **pnpm**（11.28.8，已在 `packageManager` 中固定）
 
 ### 安装步骤
 
@@ -113,7 +113,7 @@ export const GITHUB_CONFIG = {
 | `pnpm dev` | 启动本地开发服务器 |
 | `pnpm build` | 构建生产环境站点 |
 | `pnpm preview` | 本地预览生产构建 |
-| `pnpm format` | 使用 Prettier 格式化代码 |
+| `pnpm format` | 使用 Prettier 检查代码格式 |
 | `pnpm check` | 运行 Astro 诊断检查 |
 
 ## 许可证

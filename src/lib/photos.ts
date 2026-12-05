@@ -10,7 +10,7 @@ const photoModules = import.meta.glob<{ default: ImageMetadata }>('../assets/pho
  * @param alt - Image alt text
  * @param variants - Variant for each image, mapped by index
  */
-function getPhotos(dir: string, alt: string, variants: PolaroidVariant[]): Photo[] {
+export function getPhotos(dir: string, alt: string, variants: PolaroidVariant[]): Photo[] {
   return Object.entries(photoModules)
     .filter(([path]) => path.includes(`/${dir}/`))
     .sort(([a], [b]) => a.localeCompare(b))
