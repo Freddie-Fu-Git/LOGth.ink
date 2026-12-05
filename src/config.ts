@@ -178,9 +178,9 @@ export const SKILLSSHOWCASE_CONFIG: SkillsShowcaseConfig = {
           url: 'https://www.raspberrypi.org/',
         },
         {
-          name: 'Hermes',
-          icon: 'https://unpkg.com/@lobehub/icons-static-svg@latest/icons/hermesagent.svg',
-          url: 'https://github.com/NousResearch/hermes-agent',
+          name: 'Pi',
+          icon: '/icons/pi.svg',
+          url: 'https://pi.dev/',
         },
         {
           name: 'GitHub',
