@@ -51,7 +51,7 @@ const duplicateSkills = (skills: Skill[]) => [...skills, ...skills, ...skills, .
                         <img
                           src={skill.icon}
                           alt=""
-                          class={cn('w-5 h-5 shrink-0', shouldInvertInDark && 'dark:invert')}
+                          class={cn('w-5 h-5 shrink-0', shouldInvertInDark && 'scale-[0.8] dark:invert')}
                           loading="lazy"
                           decoding="async"
                         />
